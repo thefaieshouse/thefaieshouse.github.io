@@ -34,7 +34,7 @@ Asset paths are root-relative (`/assets/favicon.svg`), which is correct for a
 | To change | Look for |
 |---|---|
 | Phone / WhatsApp number | `2349115184343` (WhatsApp links) and `+2349115184343` (`tel:` links) |
-| Email address | `thfaieshouse@gmail.com` |
+| Email address | `thefaieshouse@gmail.com` |
 | Colours | The `:root` block at the top of the `<style>` — teal, purple and the washes are all variables |
 | Menu items | The `#menu` section |
 | Packages | The `#packages` section |
