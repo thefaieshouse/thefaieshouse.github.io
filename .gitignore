@@ -1,0 +1,27 @@
+# GitHub Pages serves this repo's root directly, so anything ignored here is
+# also absent from the live site. Only list things the site never needs.
+
+# Claude Code
+.claude/
+CLAUDE.md
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# Social-card generator deps — tools/ is run by hand, never deployed
+node_modules/
+tools/package-lock.json
+
+# Social-card options rendered for review. Only the chosen design belongs in
+# the repo, as assets/og.png.
+og-review/
