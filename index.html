@@ -4,11 +4,11 @@
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>The Faie's House — Cakes, Snacks &amp; Event Decoration in Abuja</title>
+	<title>The Faie's House | Cakes, Snacks &amp; Event Decoration in Abuja</title>
 	<meta name="description"
-		content="The Faie's House bakes cakes, snacks and pastries, cooks, and decorates events in Abuja. Birthday cakes, small chops, balloon and backdrop decoration — order on WhatsApp." />
+		content="The Faie's House bakes cakes, snacks and pastries, cooks, and decorates events in Abuja. Birthday cakes, small chops, balloon and backdrop decoration. Order on WhatsApp." />
 	<link rel="canonical" href="https://thefaieshouse.github.io/" />
-	<meta name="theme-color" content="#0f766e" />
+	<meta name="theme-color" content="#800080" />
 	<meta name="color-scheme" content="light" />
 	<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 
@@ -16,15 +16,15 @@
 	<meta property="og:site_name" content="The Faie's House" />
 	<meta property="og:locale" content="en_NG" />
 	<meta property="og:url" content="https://thefaieshouse.github.io/" />
-	<meta property="og:title" content="The Faie's House — Cakes, Snacks &amp; Event Decoration in Abuja" />
+	<meta property="og:title" content="The Faie's House | Cakes, Snacks &amp; Event Decoration in Abuja" />
 	<meta property="og:description"
 		content="Cakes, snacks and pastries baked to order, plus event decoration. Abuja. Order on WhatsApp." />
 	<meta property="og:image" content="https://thefaieshouse.github.io/assets/og.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="The Faie's House — cakes, snacks and event decoration in Abuja" />
+	<meta property="og:image:alt" content="The Faie's House, cakes, snacks and event decoration in Abuja" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="The Faie's House — Cakes, Snacks &amp; Event Decoration in Abuja" />
+	<meta name="twitter:title" content="The Faie's House | Cakes, Snacks &amp; Event Decoration in Abuja" />
 	<meta name="twitter:description"
 		content="Cakes, snacks and pastries baked to order, plus event decoration. Abuja. Order on WhatsApp." />
 	<meta name="twitter:image" content="https://thefaieshouse.github.io/assets/og.png" />
@@ -60,7 +60,7 @@
 	  },
 	  "makesOffer": [
 	    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom cakes and confectionery" } },
-	    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Snacks, small chops and party trays" } },
+	    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Snacks, small chops and pastries" } },
 	    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Event decoration and venue styling" } }
 	  ]
 	}
@@ -69,18 +69,17 @@
 	<style>
 		:root {
 			--white: #ffffff;
-			--bg: #f6fbfa;
-			--bg-alt: #ffffff;
-			--ink: #10221f;
-			--muted: #5b7370;
-			--teal: #0f766e;
-			--teal-bright: #14b8a6;
-			--teal-deep: #0a4f4a;
-			--teal-wash: #e6f6f4;
-			--purple: #7c3aed;
-			--purple-wash: #f1eaff;
-			--line: #d9ece9;
-			--shadow: 0 18px 40px -22px rgba(10, 79, 74, 0.45);
+			--bg: #f6fbf8;
+			--bg-alt: #fffef2;
+			--ink: #2a0f2a;
+			--muted: #6f5a6f;
+			--purple: #800080;
+			--purple-bright: #b03cb0;
+			--purple-deep: #4d004d;
+			--mint: #d6e9dc;
+			--cream: #fffdd0;
+			--line: #ead9ea;
+			--shadow: 0 18px 40px -22px rgba(77, 0, 77, 0.45);
 			--radius: 18px;
 
 			--font-display: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
@@ -104,7 +103,7 @@
 
 		p { text-wrap: pretty; }
 
-		a { color: var(--teal); }
+		a { color: var(--purple); }
 		img { max-width: 100%; display: block; }
 
 		.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
@@ -128,7 +127,7 @@
 
 		.skip {
 			position: absolute; left: -9999px; top: 0; z-index: 1000;
-			background: var(--teal); color: #fff; padding: 0.75rem 1.25rem; border-radius: 0 0 10px 0;
+			background: var(--purple); color: #fff; padding: 0.75rem 1.25rem; border-radius: 0 0 10px 0;
 		}
 		.skip:focus { left: 0; }
 
@@ -145,30 +144,29 @@
 			padding: 0.85rem 1.5rem; max-width: 1080px; margin: 0 auto;
 		}
 		.brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--ink); }
+		/* The mark is the favicon itself, so the tab icon and the header logo
+		   can never drift apart. Radius matches the rx in the SVG. */
 		.brand-mark {
-			width: 38px; height: 38px; border-radius: 12px; flex: none;
-			background: linear-gradient(135deg, var(--teal-bright), var(--teal) 55%, var(--purple));
-			color: #fff; font-weight: 700; font-size: 1.05rem;
-			display: grid; place-items: center; font-family: var(--font-display);
-			box-shadow: 0 8px 18px -8px rgba(15, 118, 110, 0.8);
+			width: 38px; height: 38px; border-radius: 25%; flex: none;
+			box-shadow: 0 8px 18px -8px rgba(128, 0, 128, 0.8);
 		}
 		.brand-name { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; }
 		.brand-sub {
 			display: block; font-family: var(--font-body); font-size: 0.7rem; font-weight: 600;
-			letter-spacing: 1.6px; text-transform: uppercase; color: var(--teal);
+			letter-spacing: 1.6px; text-transform: uppercase; color: var(--purple);
 		}
 
 		.nav-links { display: flex; align-items: center; gap: 1.6rem; }
 		.nav-links a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
-		.nav-links a:hover { color: var(--teal); }
+		.nav-links a:hover { color: var(--purple); }
 		.nav-cta {
-			background: linear-gradient(135deg, var(--teal-bright), var(--teal));
+			background: linear-gradient(135deg, var(--purple-bright), var(--purple));
 			color: #fff !important; padding: 0.55rem 1.15rem; border-radius: 999px;
-			font-size: 0.9rem !important; box-shadow: 0 10px 22px -14px rgba(15, 118, 110, 0.95);
+			font-size: 0.9rem !important; box-shadow: 0 10px 22px -14px rgba(128, 0, 128, 0.95);
 		}
 		.nav-toggle {
 			display: none; background: none; border: 1px solid var(--line); border-radius: 10px;
-			padding: 0.45rem 0.7rem; cursor: pointer; color: var(--teal); font-size: 1.2rem; line-height: 1;
+			padding: 0.45rem 0.7rem; cursor: pointer; color: var(--purple); font-size: 1.2rem; line-height: 1;
 		}
 
 		/* ---------- hero ---------- */
@@ -176,8 +174,8 @@
 			position: relative; overflow: hidden;
 			padding: 5.5rem 0 4.5rem;
 			background:
-				radial-gradient(900px 420px at 15% -10%, rgba(20, 184, 166, 0.22), transparent 70%),
-				radial-gradient(700px 380px at 92% 8%, rgba(124, 58, 237, 0.18), transparent 70%),
+				radial-gradient(900px 420px at 15% -10%, rgba(214, 233, 220, 0.95), transparent 70%),
+				radial-gradient(700px 380px at 92% 8%, rgba(255, 253, 208, 0.9), transparent 70%),
 				var(--white);
 		}
 		.hero::after {
@@ -187,7 +185,7 @@
 		.hero-inner { position: relative; z-index: 2; max-width: 720px; }
 		.eyebrow {
 			display: inline-flex; align-items: center; gap: 0.5rem;
-			background: var(--teal-wash); color: var(--teal-deep);
+			background: var(--mint); color: var(--purple-deep);
 			border: 1px solid var(--line); border-radius: 999px;
 			padding: 0.4rem 0.95rem; font-size: 0.78rem; font-weight: 700;
 			letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 1.4rem;
@@ -198,7 +196,7 @@
 			font-weight: 800; margin-bottom: 1.2rem;
 		}
 		.hero h1 .accent {
-			background: linear-gradient(120deg, var(--teal), var(--purple));
+			background: linear-gradient(120deg, var(--purple-deep), var(--purple-bright));
 			-webkit-background-clip: text; background-clip: text; color: transparent;
 		}
 		.hero p.lede {
@@ -216,21 +214,21 @@
 		}
 		.btn:hover { transform: translateY(-2px); }
 		.btn-primary {
-			background: linear-gradient(135deg, var(--teal-bright), var(--teal));
+			background: linear-gradient(135deg, var(--purple-bright), var(--purple));
 			color: #fff; box-shadow: var(--shadow);
 		}
 		.btn-secondary {
 			background: var(--white); color: var(--purple);
 			border: 2px solid var(--purple); padding: 0.85rem 1.75rem;
 		}
-		.btn-secondary:hover { background: var(--purple-wash); }
+		.btn-secondary:hover { background: var(--cream); }
 
 		.hero-badges {
 			display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 2.2rem;
 			color: var(--muted); font-size: 0.9rem; font-weight: 500;
 		}
 		.hero-badges span { display: inline-flex; align-items: center; gap: 0.45rem; }
-		.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple); flex: none; }
+		.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple-bright); flex: none; }
 
 		/* ---------- sections ---------- */
 		section { padding: 4.5rem 0; }
@@ -238,7 +236,7 @@
 		.section-head { text-align: center; max-width: 640px; margin: 0 auto 2.75rem; }
 		.rule {
 			width: 58px; height: 4px; border-radius: 3px; margin: 0 auto 1.25rem;
-			background: linear-gradient(90deg, var(--teal), var(--purple));
+			background: linear-gradient(90deg, var(--purple), var(--purple-bright));
 		}
 		.section-title {
 			font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.12;
@@ -251,28 +249,28 @@
 		.card {
 			background: var(--white); border: 1px solid var(--line);
 			border-radius: var(--radius); padding: 2rem 1.75rem;
-			box-shadow: 0 14px 34px -28px rgba(10, 79, 74, 0.6);
+			box-shadow: 0 14px 34px -28px rgba(77, 0, 77, 0.6);
 		}
 		.card-icon {
 			width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
 			font-size: 1.4rem; margin-bottom: 1.1rem;
-			background: var(--teal-wash); border: 1px solid var(--line);
+			background: var(--mint); border: 1px solid var(--line);
 		}
-		.card-icon.alt { background: var(--purple-wash); border-color: #e0d3ff; }
+		.card-icon.alt { background: var(--cream); border-color: #f0e7b8; }
 		.card h3 { font-size: 1.28rem; margin-bottom: 0.6rem; }
 		.card p { color: var(--muted); font-size: 0.98rem; }
 		.card ul { list-style: none; margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 		.card ul li {
-			font-size: 0.8rem; font-weight: 600; color: var(--teal-deep);
-			background: var(--teal-wash); border-radius: 999px; padding: 0.28rem 0.7rem;
+			font-size: 0.8rem; font-weight: 600; color: var(--purple-deep);
+			background: var(--mint); border-radius: 999px; padding: 0.28rem 0.7rem;
 		}
-		.card ul li.p { color: #5b21b6; background: var(--purple-wash); }
+		.card ul li.p { color: var(--purple-deep); background: var(--cream); }
 
 		/* ---------- menu ---------- */
 		.menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
 		.menu-block h3 {
 			font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1.8px;
-			font-family: var(--font-body); font-weight: 800; color: var(--teal);
+			font-family: var(--font-body); font-weight: 800; color: var(--purple);
 			margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--line);
 		}
 		.menu-item {
@@ -291,7 +289,7 @@
 			position: relative; background: var(--white); border: 1px solid var(--line);
 			border-radius: var(--radius); padding: 2rem 1.75rem; display: flex; flex-direction: column;
 		}
-		.pkg.featured { border: 2px solid var(--purple); box-shadow: 0 22px 44px -30px rgba(124, 58, 237, 0.75); }
+		.pkg.featured { border: 2px solid var(--purple); box-shadow: 0 22px 44px -30px rgba(128, 0, 128, 0.6); }
 		.pkg-badge {
 			position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
 			background: var(--purple); color: #fff; font-size: 0.72rem; font-weight: 700;
@@ -299,48 +297,72 @@
 		}
 		.pkg-num {
 			display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
-			background: linear-gradient(135deg, var(--teal-bright), var(--teal));
+			background: linear-gradient(135deg, var(--purple-bright), var(--purple));
 			color: #fff; font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
 		}
 		.pkg h3 { font-size: 1.32rem; margin-bottom: 0.4rem; }
 		.pkg > p { color: var(--muted); font-size: 0.93rem; margin-bottom: 1.1rem; }
 		.pkg-list { list-style: none; display: grid; gap: 0.55rem; margin-bottom: 1.5rem; }
 		.pkg-list li { position: relative; padding-left: 1.6rem; font-size: 0.96rem; line-height: 1.5; }
-		.pkg-list li::before { content: "\2713"; position: absolute; left: 0; top: 0; color: var(--teal); font-weight: 800; }
+		.pkg-list li::before { content: "\2713"; position: absolute; left: 0; top: 0; color: var(--purple); font-weight: 800; }
 		.pkg .btn { margin-top: auto; justify-content: center; }
 
 		/* ---------- promise band ---------- */
 		.band {
-			background: linear-gradient(135deg, var(--teal-deep), var(--teal) 45%, #5b21b6);
+			background: linear-gradient(135deg, var(--purple-deep), var(--purple) 45%, var(--purple-bright));
 			color: #fff; border-radius: 24px; padding: 3.25rem 2.5rem; text-align: center;
-			box-shadow: 0 30px 60px -35px rgba(10, 79, 74, 0.9);
+			box-shadow: 0 30px 60px -35px rgba(77, 0, 77, 0.9);
 		}
 		.band .eyebrow { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.3); }
 		.band h2 { font-size: clamp(1.6rem, 3.6vw, 2.25rem); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 1rem; }
 		.band p { color: rgba(255, 255, 255, 0.86); max-width: 560px; margin: 0 auto 1.9rem; }
-		.band .btn-primary { background: #fff; color: var(--teal-deep); }
+		.band .btn-primary { background: #fff; color: var(--purple-deep); }
 
-		/* ---------- gallery ---------- */
-		.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-		.shot {
-			aspect-ratio: 4 / 3; border-radius: 14px; display: grid; place-items: center; text-align: center;
-			border: 1px solid var(--line); color: var(--teal-deep); padding: 1rem;
-			font-weight: 600; font-size: 0.9rem; gap: 0.4rem;
+		/* ---------- gallery carousel ----------
+		   The track is a plain scroll-snap flex row, so swiping works on touch
+		   with no JavaScript at all. The arrows and dots below are progressive
+		   enhancement; if the script never runs the carousel still scrolls. */
+		.carousel { position: relative; }
+		.car-track {
+			display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+			scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none;
 		}
-		.shot .emoji { font-size: 1.9rem; }
-		.shot:nth-child(1) { background: linear-gradient(140deg, #d9f5f1, #b9ece5); }
-		.shot:nth-child(2) { background: linear-gradient(140deg, #ece4ff, #d9c9ff); color: #4c1d95; }
-		.shot:nth-child(3) { background: linear-gradient(140deg, #d3f2ee, #a7e6dd); }
-		.shot:nth-child(4) { background: linear-gradient(140deg, #e6e0ff, #cbb8ff); color: #4c1d95; }
-		.shot:nth-child(5) { background: linear-gradient(140deg, #cdf1ec, #9fe2d8); }
-		.shot:nth-child(6) { background: linear-gradient(140deg, #f0eaff, #ded0ff); color: #4c1d95; }
+		.car-track::-webkit-scrollbar { display: none; }
+		.car-track:focus-visible { outline-offset: 6px; }
+		.slide { flex: 0 0 calc((100% - 2rem) / 3); scroll-snap-align: start; margin: 0; }
+		.slide img {
+			/* height: auto matters: the height="900" attribute is a real CSS height
+			   otherwise, and aspect-ratio is ignored when both sides are set. */
+			width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px;
+			border: 1px solid var(--line); background: var(--mint);
+		}
+		.slide figcaption {
+			margin-top: 0.7rem; font-size: 0.92rem; font-weight: 600;
+			color: var(--purple-deep); letter-spacing: -0.01em;
+		}
+		.car-btn {
+			position: absolute; top: 34%; z-index: 3;
+			width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+			background: rgba(255, 255, 255, 0.96); color: var(--purple);
+			font-size: 1.6rem; line-height: 1; cursor: pointer; display: grid; place-items: center;
+			box-shadow: 0 12px 26px -12px rgba(77, 0, 77, 0.55);
+		}
+		.car-btn.prev { left: -16px; }
+		.car-btn.next { right: -16px; }
+		.car-btn[disabled] { opacity: 0.3; cursor: default; }
+		.car-dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.4rem; }
+		.car-dots button {
+			width: 9px; height: 9px; padding: 0; border: none; border-radius: 999px;
+			background: var(--purple-bright); cursor: pointer; transition: width 0.2s ease, background 0.2s ease;
+		}
+		.car-dots button[aria-selected="true"] { background: var(--purple); width: 24px; }
 
 		/* ---------- steps ---------- */
 		.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 		.step { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem 1.4rem; }
 		.step .n {
 			display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-			background: var(--purple-wash); color: var(--purple); font-weight: 800; font-size: 0.85rem; margin-bottom: 0.8rem;
+			background: var(--cream); color: var(--purple); font-weight: 800; font-size: 0.85rem; margin-bottom: 0.8rem;
 		}
 		.step h4 { font-family: var(--font-body); font-size: 1.04rem; font-weight: 700; letter-spacing: -0.012em; margin-bottom: 0.35rem; }
 		.step p { color: var(--muted); font-size: 0.9rem; }
@@ -354,12 +376,12 @@
 		.sched-row:last-child { border-bottom: none; }
 		.sched-label { font-weight: 700; letter-spacing: -0.012em; }
 		.sched-note { display: block; color: var(--muted); font-size: 0.87rem; margin-top: 0.1rem; }
-		.sched-value { color: var(--teal); font-weight: 700; white-space: nowrap; }
+		.sched-value { color: var(--purple); font-weight: 700; white-space: nowrap; }
 
 		.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
 		.info-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; text-align: center; }
 		.info-card h4 {
-			font-family: var(--font-body); color: var(--teal); font-size: 0.82rem;
+			font-family: var(--font-body); color: var(--purple); font-size: 0.82rem;
 			letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 0.5rem;
 		}
 		.info-card p { color: var(--ink); font-weight: 600; }
@@ -388,21 +410,21 @@
 		.socials a:hover { color: var(--purple); }
 
 		/* ---------- footer ---------- */
-		footer { background: var(--ink); color: #b9cfcb; padding: 3rem 0 2rem; }
+		footer { background: var(--ink); color: #d9c9d9; padding: 3rem 0 2rem; }
 		footer .brand-name { color: #fff; }
-		footer .brand-sub { color: var(--teal-bright); }
+		footer .brand-sub { color: var(--mint); }
 		.footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
 		.footer-col h5 {
 			font-family: var(--font-body); color: #fff; font-size: 0.8rem;
 			letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 0.8rem;
 		}
-		.footer-col p, .footer-col a { color: #b9cfcb; font-size: 0.93rem; text-decoration: none; display: block; margin-bottom: 0.35rem; }
+		.footer-col p, .footer-col a { color: #d9c9d9; font-size: 0.93rem; text-decoration: none; display: block; margin-bottom: 0.35rem; }
 		.footer-col a:hover { color: #fff; }
 		.footer-bottom {
 			border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 1.5rem;
 			display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem;
 		}
-		.footer-bottom a { color: var(--teal-bright); }
+		.footer-bottom a { color: var(--mint); }
 
 		/* ---------- whatsapp button ---------- */
 		.fab {
@@ -427,14 +449,15 @@
 		/* The nav collapses at 900px, not 720px: between those widths the five
 		   links plus the CTA still fit the bar, but only by wrapping mid-label. */
 		@media (max-width: 900px) {
-			.grid-3, .pkg-grid, .steps, .gallery, .info-grid { grid-template-columns: 1fr 1fr; }
+			.grid-3, .pkg-grid, .steps, .info-grid { grid-template-columns: 1fr 1fr; }
+			.slide { flex-basis: calc((100% - 1rem) / 2); }
 			.menu-cols { grid-template-columns: 1fr; gap: 2rem; }
 			.nav-toggle { display: block; }
 			.nav-links {
 				display: none; position: absolute; left: 0; right: 0; top: 100%;
 				flex-direction: column; align-items: stretch; gap: 0;
 				background: #fff; border-bottom: 1px solid var(--line); padding: 0.5rem 1.5rem 1.25rem;
-				box-shadow: 0 18px 30px -24px rgba(10, 79, 74, 0.6);
+				box-shadow: 0 18px 30px -24px rgba(77, 0, 77, 0.6);
 			}
 			.nav-links.open { display: flex; }
 			.nav-links a { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
@@ -442,7 +465,9 @@
 		}
 
 		@media (max-width: 720px) {
-			.grid-3, .pkg-grid, .steps, .gallery, .info-grid { grid-template-columns: 1fr; }
+			.grid-3, .pkg-grid, .steps, .info-grid { grid-template-columns: 1fr; }
+			.slide { flex-basis: 84%; }
+			.car-btn { display: none; }
 			.hero { padding: 3.5rem 0 3rem; }
 			.band { padding: 2.4rem 1.4rem; border-radius: 18px; }
 			.sched-row { flex-direction: column; gap: 0.25rem; }
@@ -459,7 +484,7 @@
 	<nav class="nav">
 		<div class="nav-inner">
 			<a class="brand" href="#top">
-				<span class="brand-mark" aria-hidden="true">F</span>
+				<img class="brand-mark" src="/assets/favicon.svg" alt="" width="38" height="38" />
 				<span>
 					<span class="brand-name">The Faie's House</span>
 					<span class="brand-sub">Cakes &middot; Snacks &middot; Decor</span>
@@ -485,7 +510,7 @@
 			<div class="hero-inner">
 				<div class="eyebrow"><span class="dot" aria-hidden="true"></span> Baking &amp; event decoration in Abuja</div>
 				<h1>Cakes, snacks and <span class="accent">celebrations</span> made beautiful.</h1>
-				<p class="lede">We bake cakes, snacks and pastries, cook for your guests, and decorate the venue — so
+				<p class="lede">We bake cakes, snacks and pastries, cook for your guests, and decorate the venue, so
 					your whole celebration can come from one trusted place.</p>
 				<div class="hero-actions">
 					<a class="btn btn-primary"
@@ -495,7 +520,7 @@
 				</div>
 				<div class="hero-badges">
 					<span><span class="dot" aria-hidden="true"></span> Custom cakes &amp; pastries</span>
-					<span><span class="dot" aria-hidden="true"></span> Small chops &amp; party trays</span>
+					<span><span class="dot" aria-hidden="true"></span> Small chops &amp; pastries</span>
 					<span><span class="dot" aria-hidden="true"></span> Balloons, backdrops &amp; styling</span>
 				</div>
 			</div>
@@ -509,7 +534,7 @@
 				<div class="section-head reveal">
 					<div class="rule"></div>
 					<h2 class="section-title">Everything for the celebration</h2>
-					<p>Order the cake, the snacks and the decoration together — one person to talk to, and one look
+					<p>Order the cake, the snacks and the decoration together. One person to talk to, and one look
 						that matches from the cake table to the backdrop.</p>
 				</div>
 				<div class="grid-3">
@@ -529,14 +554,15 @@
 					<div class="card reveal">
 						<div class="card-icon alt" aria-hidden="true">&#127789;</div>
 						<h3>Snacks &amp; Small Chops</h3>
-						<p>Freshly fried and baked snacks for parties, offices, church programmes and family
-							gatherings, packed the way you need them.</p>
+						<p>Freshly fried and baked snacks for weddings, birthdays, anniversaries and every other
+							kind of party.</p>
 						<ul>
 							<li class="p">Meat pies</li>
+							<li>Chicken pies</li>
+							<li class="p">Fish pies</li>
 							<li>Small chops</li>
 							<li class="p">Puff-puff</li>
 							<li>Chin-chin</li>
-							<li class="p">Party trays</li>
 						</ul>
 					</div>
 					<div class="card reveal">
@@ -561,7 +587,7 @@
 				<div class="section-head reveal">
 					<div class="rule"></div>
 					<h2 class="section-title">What we make</h2>
-					<p>A taste of what comes out of our kitchen. Anything you don't see here, just ask — most orders
+					<p>A taste of what comes out of our kitchen. Anything you don't see here, just ask. Most orders
 						are made to your own design and quantity.</p>
 				</div>
 				<div class="menu-cols">
@@ -614,7 +640,7 @@
 						</div>
 						<div class="menu-item">
 							<div>
-								<h4>Meat Pies &amp; Chicken Pies</h4>
+								<h4>Meat, Chicken &amp; Fish Pies</h4>
 								<p>Buttery pastry, well-seasoned filling</p>
 							</div>
 							<div class="price">Ask for price</div>
@@ -630,13 +656,6 @@
 							<div>
 								<h4>Doughnuts, Puff-Puff &amp; Chin-Chin</h4>
 								<p>Party favourites, made in any quantity</p>
-							</div>
-							<div class="price">Ask for price</div>
-						</div>
-						<div class="menu-item">
-							<div>
-								<h4>Party Snack Boxes &amp; Trays</h4>
-								<p>Customised trays for guests, offices and events</p>
 							</div>
 							<div class="price">Ask for price</div>
 						</div>
@@ -662,7 +681,7 @@
 						<p>For an intimate birthday or a small family gathering.</p>
 						<ul class="pkg-list">
 							<li>Small customised cake</li>
-							<li>Basic snack tray</li>
+							<li>Basic snacks</li>
 							<li>Simple balloon decoration</li>
 						</ul>
 						<a class="btn btn-secondary"
@@ -676,10 +695,12 @@
 						<p>The full birthday or bridal shower setup, cake table included.</p>
 						<ul class="pkg-list">
 							<li>Medium customised cake</li>
-							<li>Small chops or snack tray</li>
+							<li>Small chops or snacks</li>
 							<li>Balloon decoration</li>
 							<li>Backdrop</li>
 							<li>Cake-table styling</li>
+							<li>Welcome sign</li>
+							<li>Centrepieces</li>
 						</ul>
 						<a class="btn btn-primary"
 							href="https://wa.me/2349115184343?text=Hi%20The%20Faie%27s%20House%2C%20I%27m%20interested%20in%20the%20Classic%20Celebration%20package."
@@ -696,6 +717,9 @@
 							<li>Balloon styling</li>
 							<li>Cake-table styling</li>
 							<li>Dessert-table setup</li>
+							<li>Photo booth area</li>
+							<li>Welcome sign</li>
+							<li>Personalised details</li>
 						</ul>
 						<a class="btn btn-secondary"
 							href="https://wa.me/2349115184343?text=Hi%20The%20Faie%27s%20House%2C%20I%27m%20interested%20in%20the%20Premium%20Celebration%20package."
@@ -711,7 +735,7 @@
 			<div class="wrap">
 				<div class="band reveal">
 					<div class="eyebrow">Our promise</div>
-					<h2>We don't just make cakes or decorate events — we create beautiful moments worth remembering.</h2>
+					<h2>We don't just make cakes or decorate events. We create beautiful moments worth remembering.</h2>
 					<p>Good taste, clean preparation, creative design and honest communication, from the first
 						message to the last balloon.</p>
 					<a class="btn btn-primary"
@@ -721,23 +745,69 @@
 			</div>
 		</section>
 
-		<!-- Gallery: as real photos become available, replace each .shot div with
-		     <img src="/assets/gallery/your-photo.webp" alt="..." loading="lazy" /> -->
+		<!-- Gallery: slides are generated by tools/process-photos.js from photos-src/.
+		     Re-run it and paste its output here to add or change photos. -->
 		<section id="gallery" class="section-alt">
 			<div class="wrap">
 				<div class="section-head reveal">
 					<div class="rule"></div>
 					<h2 class="section-title">Our work</h2>
-					<p>Photos of recent cakes, snack trays and event setups are going up here. In the meantime, ask
-						on WhatsApp and we'll send you our latest work.</p>
+					<p>Recent orders from our kitchen. Ask on WhatsApp to see more.</p>
 				</div>
-				<div class="gallery reveal">
-					<div class="shot"><span class="emoji" aria-hidden="true">&#127874;</span> Birthday cakes</div>
-					<div class="shot"><span class="emoji" aria-hidden="true">&#127880;</span> Balloon setups</div>
-					<div class="shot"><span class="emoji" aria-hidden="true">&#129386;</span> Small chops</div>
-					<div class="shot"><span class="emoji" aria-hidden="true">&#128141;</span> Wedding cakes</div>
-					<div class="shot"><span class="emoji" aria-hidden="true">&#129473;</span> Dessert tables</div>
-					<div class="shot"><span class="emoji" aria-hidden="true">&#10024;</span> Venue styling</div>
+				<div class="carousel reveal" role="region" aria-roledescription="carousel" aria-label="Our work">
+					<button class="car-btn prev" type="button" aria-label="Previous">&#8249;</button>
+					<div class="car-track" id="car-track" tabindex="0" aria-label="Photos, use arrow keys to move">
+						<figure class="slide">
+							<img src="/assets/gallery/cupcakes-buttercream-1200.webp"
+								srcset="/assets/gallery/cupcakes-buttercream-600.webp 600w, /assets/gallery/cupcakes-buttercream-1200.webp 1200w"
+								sizes="(max-width: 720px) 84vw, (max-width: 900px) 45vw, 32vw"
+								width="1200" height="900" loading="lazy" decoding="async"
+								alt="Six cupcakes in a white box, piped with yellow and pink buttercream roses" />
+							<figcaption>Buttercream cupcakes</figcaption>
+						</figure>
+						<figure class="slide">
+							<img src="/assets/gallery/meat-pies-1200.webp"
+								srcset="/assets/gallery/meat-pies-600.webp 600w, /assets/gallery/meat-pies-1200.webp 1200w"
+								sizes="(max-width: 720px) 84vw, (max-width: 900px) 45vw, 32vw"
+								width="1200" height="900" loading="lazy" decoding="async"
+								alt="Golden baked meat pies with crimped edges on a baking tray" />
+							<figcaption>Meat pies</figcaption>
+						</figure>
+						<figure class="slide">
+							<img src="/assets/gallery/red-velvet-cake-1200.webp"
+								srcset="/assets/gallery/red-velvet-cake-600.webp 600w, /assets/gallery/red-velvet-cake-1200.webp 1200w"
+								sizes="(max-width: 720px) 84vw, (max-width: 900px) 45vw, 32vw"
+								width="1200" height="900" loading="lazy" decoding="async"
+								alt="Round cake topped with red velvet crumbs and sprinkles, ringed with dark buttercream roses" />
+							<figcaption>Red velvet cake</figcaption>
+						</figure>
+						<figure class="slide">
+							<img src="/assets/gallery/graduation-cake-1200.webp"
+								srcset="/assets/gallery/graduation-cake-600.webp 600w, /assets/gallery/graduation-cake-1200.webp 1200w"
+								sizes="(max-width: 720px) 84vw, (max-width: 900px) 45vw, 32vw"
+								width="1200" height="900" loading="lazy" decoding="async"
+								alt="White cake with pink piped borders, satin ribbon bows and pink lettering" />
+							<figcaption>Graduation cake</figcaption>
+						</figure>
+						<figure class="slide">
+							<img src="/assets/gallery/chin-chin-packs-1200.webp"
+								srcset="/assets/gallery/chin-chin-packs-600.webp 600w, /assets/gallery/chin-chin-packs-1200.webp 1200w"
+								sizes="(max-width: 720px) 84vw, (max-width: 900px) 45vw, 32vw"
+								width="1200" height="900" loading="lazy" decoding="async"
+								alt="Chin-chin in clear and gold resealable pouches" />
+							<figcaption>Chin-chin, packed</figcaption>
+						</figure>
+						<figure class="slide">
+							<img src="/assets/gallery/chocolate-cake-1200.webp"
+								srcset="/assets/gallery/chocolate-cake-600.webp 600w, /assets/gallery/chocolate-cake-1200.webp 1200w"
+								sizes="(max-width: 720px) 84vw, (max-width: 900px) 45vw, 32vw"
+								width="1200" height="900" loading="lazy" decoding="async"
+								alt="Chocolate buttercream cake with rainbow sprinkles on a gold cake board" />
+							<figcaption>Chocolate cake</figcaption>
+						</figure>
+					</div>
+					<button class="car-btn next" type="button" aria-label="Next">&#8250;</button>
+					<div class="car-dots" aria-hidden="true"></div>
 				</div>
 			</div>
 		</section>
@@ -747,7 +817,7 @@
 				<div class="section-head reveal">
 					<div class="rule"></div>
 					<h2 class="section-title">How ordering works</h2>
-					<p>Simple and clear, whether it's one tray of small chops or a full event.</p>
+					<p>Simple and clear, whether it's a single order of small chops or a full event.</p>
 				</div>
 				<div class="steps">
 					<div class="step reveal">
@@ -831,7 +901,7 @@
 						<summary>How far ahead should I order?</summary>
 						<p>Cakes and customised orders: two to three days. Snacks and small chops: 24 to 48 hours.
 							Event decoration: about a week, and longer for weddings or busy party seasons. If your
-							date is closer than that, message us anyway — we'll tell you honestly whether we can
+							date is closer than that, message us anyway and we'll tell you honestly whether we can
 							take it.</p>
 					</details>
 					<details class="faq-item reveal">
@@ -858,7 +928,7 @@
 					</details>
 					<details class="faq-item reveal">
 						<summary>Do you handle corporate and church events?</summary>
-						<p>Yes — offices, schools, churches, conferences and corporate celebrations. We supply snacks
+						<p>Yes. Offices, schools, churches, conferences and corporate celebrations. We supply snacks
 							in bulk and can style the venue to your branding.</p>
 					</details>
 				</div>
@@ -892,7 +962,7 @@
 			<div class="footer-top">
 				<div class="footer-col">
 					<a class="brand" href="#top">
-						<span class="brand-mark" aria-hidden="true">F</span>
+						<img class="brand-mark" src="/assets/favicon.svg" alt="" width="38" height="38" />
 						<span>
 							<span class="brand-name">The Faie's House</span>
 							<span class="brand-sub">Cakes &middot; Snacks &middot; Decor</span>
@@ -951,6 +1021,66 @@
 
 		// Current year
 		document.getElementById('year').textContent = new Date().getFullYear();
+
+		// Gallery carousel. The track already scroll-snaps on its own; this only
+		// adds the arrows, the dots and keyboard paging on top of it.
+		(function () {
+			var track = document.getElementById('car-track');
+			if (!track) return;
+			var slides = track.querySelectorAll('.slide');
+			var prev = document.querySelector('.car-btn.prev');
+			var next = document.querySelector('.car-btn.next');
+			var dotBox = document.querySelector('.car-dots');
+
+			function step() {
+				// Slide width plus the flex gap, measured rather than assumed, so
+				// the three breakpoints do not each need their own number here.
+				if (slides.length < 2) return track.clientWidth;
+				return slides[1].offsetLeft - slides[0].offsetLeft;
+			}
+			function perView() { return Math.max(1, Math.round(track.clientWidth / step())); }
+			function pages() { return Math.max(1, slides.length - perView() + 1); }
+			function index() { return Math.round(track.scrollLeft / step()); }
+
+			for (var i = 0; i < slides.length; i++) {
+				var dot = document.createElement('button');
+				dot.type = 'button';
+				dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+				dot.dataset.i = i;
+				dotBox.appendChild(dot);
+			}
+			var dots = dotBox.querySelectorAll('button');
+
+			function sync() {
+				var at = index();
+				var last = pages() - 1;
+				prev.disabled = at <= 0;
+				next.disabled = at >= last;
+				for (var i = 0; i < dots.length; i++) {
+					dots[i].setAttribute('aria-selected', String(i === at));
+					dots[i].hidden = i > last;
+				}
+			}
+			function go(to) { track.scrollTo({ left: to * step(), behavior: 'smooth' }); }
+
+			prev.addEventListener('click', function () { go(index() - 1); });
+			next.addEventListener('click', function () { go(index() + 1); });
+			dotBox.addEventListener('click', function (e) {
+				if (e.target.dataset.i) go(Number(e.target.dataset.i));
+			});
+			track.addEventListener('keydown', function (e) {
+				if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
+				if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
+			});
+
+			var tick;
+			track.addEventListener('scroll', function () {
+				clearTimeout(tick);
+				tick = setTimeout(sync, 90);
+			});
+			window.addEventListener('resize', sync);
+			sync();
+		}());
 
 		// Reveal sections as they scroll into view
 		var items = document.querySelectorAll('.reveal');

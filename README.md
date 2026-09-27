@@ -17,14 +17,22 @@ else is local.
 ## Structure
 
 ```
-index.html          The entire site
-assets/favicon.svg  Browser-tab icon
-assets/og.png       Link preview image for WhatsApp / Facebook / Instagram
-tools/generate-og.js  Regenerates assets/og.png — not part of the site
-robots.txt          Lets search engines index the site
-sitemap.xml         Single-URL sitemap
-.nojekyll           Tells GitHub Pages to serve files as-is
+index.html            The entire site
+assets/favicon.svg    Logo and browser-tab icon (cupcake and croissant)
+assets/og.png         Link preview image for WhatsApp / Facebook / Instagram
+assets/gallery/       Web-sized photos used by the "Our work" carousel
+photos-src/           Original camera photos (gitignored, input only)
+promo/                Generated social carousels (gitignored, output only)
+tools/generate-og.js     Regenerates assets/og.png
+tools/process-photos.js  photos-src/ -> assets/gallery/
+tools/make-carousels.js  assets/gallery/ -> promo/
+robots.txt            Lets search engines index the site
+sitemap.xml           Single-URL sitemap
+.nojekyll             Tells GitHub Pages to serve files as-is
 ```
+
+Nothing under `tools/` is part of the published site; the scripts are run by
+hand when the photos or the branding change.
 
 Asset paths are root-relative (`/assets/favicon.svg`), which is correct for a
 `username.github.io` repo served from the domain root.
@@ -35,7 +43,8 @@ Asset paths are root-relative (`/assets/favicon.svg`), which is correct for a
 |---|---|
 | Phone / WhatsApp number | `2349115184343` (WhatsApp links) and `+2349115184343` (`tel:` links) |
 | Email address | `thefaieshouse@gmail.com` |
-| Colours | The `:root` block at the top of the `<style>` — teal, purple and the washes are all variables |
+| Colours | The `:root` block at the top of the `<style>`. Brand: purple `#800080`, mint frost `#D6E9DC`, cream `#FFFDD0` |
+| Logo | `assets/favicon.svg`. The site header, social card and carousels all load this one file |
 | Menu items | The `#menu` section |
 | Packages | The `#packages` section |
 | FAQ | The `<details class="faq-item">` blocks |
@@ -67,6 +76,45 @@ NODE_PATH=../../MINE/elevven-web/tools/node_modules node tools/generate-og.js
 
 Re-run it if the business name, tagline or phone number changes.
 
+## Photos
+
+Drop the originals straight off the phone into `photos-src/`, then:
+
+```bash
+NODE_PATH=../../MINE/elevven-web/tools/node_modules node tools/process-photos.js
+```
+
+Each photo is auto-rotated, cropped 4:3 on its most detailed region, colour
+corrected, sharpened and written to `assets/gallery/` at 1200w and 600w WebP.
+EXIF is dropped on the way out, which matters here: phone photos carry GPS
+coordinates and this is a business run from someone's home.
+
+Per-photo exposure and white balance live in the `MANIFEST` at the top of the
+script. A photo with no entry still processes with sensible defaults. Set
+`skip: true` on anything too soft to publish; no amount of sharpening fixes
+missed focus.
+
+The script prints the `<figure>` markup for the carousel when it finishes.
+
+## Promotional carousels
+
+```bash
+NODE_PATH=../../MINE/elevven-web/tools/node_modules node tools/make-carousels.js
+```
+
+Writes a six-slide carousel to `promo/` in three sizes: `feed` (1080x1350,
+Instagram and Facebook), `square` (1080x1080) and `status` (1080x1920, full
+screen WhatsApp and Instagram Status). Status keeps wider top and bottom
+margins because the app chrome covers those bands.
+
+Photo slides crop from the originals in `photos-src/`, with the same colour
+correction as the gallery, and are saved as JPEG; the cover and closing slides
+are PNG. Run `tools/process-photos.js` first, since the photo slides look
+their source up in its manifest.
+
+Slide copy is the `SLIDES` array in the script. Pass a format name to build
+just one, e.g. `node tools/make-carousels.js status`.
+
 ## Local preview
 
 No server is strictly needed — opening `index.html` in a browser works. But the
@@ -80,5 +128,11 @@ npx serve .
 ## Deployment
 
 This repo is `thefaieshouse/thefaieshouse.github.io`. Pushing to `main`
-publishes the site directly; GitHub Pages serves the repo root, so no workflow
-or build is involved.
+publishes the site. The site itself needs no build step; the page is plain HTML
+and every asset path is root-relative.
+
+`.github/workflows/jekyll-gh-pages.yml` currently runs a Jekyll build on every
+push to `main`. The page has no front matter, so Jekyll copies it through
+unchanged and the live site is the same either way. It only adds a build that
+can fail. Deleting that workflow and setting Pages back to "Deploy from a
+branch" would make `.nojekyll` meaningful again and publish the root as-is.

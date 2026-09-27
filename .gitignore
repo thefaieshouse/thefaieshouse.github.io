@@ -25,3 +25,12 @@ tools/package-lock.json
 # Social-card options rendered for review. Only the chosen design belongs in
 # the repo, as assets/og.png.
 og-review/
+
+# The client's original camera photos. Several MB each, and Pages would serve
+# them at full size. tools/process-photos.js turns these into the web-sized
+# images in assets/gallery/, which are committed.
+photos-src/
+
+# Promotional carousels. These are marketing files the client downloads and
+# posts to Instagram and WhatsApp, not part of the website.
+promo/

@@ -1,11 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Faie's House">
 	<defs>
-		<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0%" stop-color="#14b8a6" />
-			<stop offset="55%" stop-color="#0f766e" />
-			<stop offset="100%" stop-color="#7c3aed" />
+		<linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0%" stop-color="#fffdd0" />
+			<stop offset="100%" stop-color="#d6e9dc" />
 		</linearGradient>
 	</defs>
-	<rect width="64" height="64" rx="16" fill="url(#g)" />
-	<text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#ffffff">F</text>
+
+	<!-- Light tile with a hairline edge, so it still has a shape against a
+	     white page or a light browser tab bar. -->
+	<rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="url(#tile)" stroke="#800080" stroke-opacity=".22" stroke-width="1.5" />
+
+	<!-- Cupcake. Frosting is three overlapping circles: at favicon size a
+	     traced swirl turns to mush, three bold lobes still read. The circles
+	     are drawn twice, first fat in purple and then in the frosting tint on
+	     top, which leaves a single outline round the whole shape instead of
+	     one per circle. -->
+	<g fill="#800080" stroke="#800080" stroke-width="4.8">
+		<circle cx="15.8" cy="25.6" r="6.6" />
+		<circle cx="23.4" cy="21.3" r="7.4" />
+		<circle cx="31" cy="25.6" r="6.6" />
+	</g>
+	<g fill="#f6dff6">
+		<circle cx="15.8" cy="25.6" r="6.6" />
+		<circle cx="23.4" cy="21.3" r="7.4" />
+		<circle cx="31" cy="25.6" r="6.6" />
+	</g>
+	<!-- berry and leaf -->
+	<circle cx="23.4" cy="10.6" r="3.5" fill="#b03cb0" stroke="#800080" stroke-width="2.2" />
+	<path d="M23.6 7.6c-1.5-2.3-4.4-2.3-5-.7-.5 1.5 1.8 2.9 4 2.4z" fill="#d6e9dc" stroke="#800080" stroke-width="1.6" stroke-linejoin="round" />
+	<!-- wrapper, drawn over the frosting to give it a flat base -->
+	<path d="M9.6 29.8h27.6l-3.3 13.4c-.2.9-1 1.6-2 1.6H14.9c-1 0-1.8-.7-2-1.6z"
+		fill="#b03cb0" stroke="#800080" stroke-width="2.4" stroke-linejoin="round" />
+	<path d="M16.6 32v10.4M23.4 32v10.6M30.2 32v10.4" stroke="#fffdd0" stroke-width="1.5" stroke-opacity=".55" stroke-linecap="round" fill="none" />
+
+	<!-- Croissant, drawn last so it sits in front of the cupcake wrapper. One
+	     continuous crescent with a humped top and tapered ends; separate lobes
+	     read as a string of beads instead of a pastry. -->
+	<g transform="translate(-2.5 -1.5)">
+		<path d="M28.5 51.8c-.9-4.6 1.7-9.2 5.9-11 1.8-.8 3.2 0 3.8 1.6.8-2.8 2.6-4.6 4.8-4.6s4 1.8 4.8 4.6c.6-1.6 2-2.4 3.8-1.6 4.2 1.8 6.8 6.4 5.9 11-.3 1.6-2.1 2.2-3.3 1.2-1.6-1.4-3.8-2.6-6.6-3-3-.5-6.2-.5-9.2 0-2.8.4-5 1.6-6.6 3-1.2 1-3 .4-3.3-1.2z"
+			fill="#fffdd0" stroke="#800080" stroke-width="2.4" stroke-linejoin="round" />
+		<path d="M36.4 42.2c.5 2 .5 4 0 6M43 39c.5 2.1.5 4.2 0 6.3M49.6 42.2c-.5 2-.5 4 0 6"
+			stroke="#800080" stroke-width="1.6" stroke-opacity=".55" stroke-linecap="round" fill="none" />
+	</g>
 </svg>
