@@ -26,6 +26,7 @@ promo/                Generated social carousels (gitignored, output only)
 tools/generate-og.js     Regenerates assets/og.png
 tools/process-photos.js  photos-src/ -> assets/gallery/
 tools/make-carousels.js  assets/gallery/ -> promo/
+tools/make-facebook.js   Facebook page kit -> promo/facebook/
 robots.txt            Lets search engines index the site
 sitemap.xml           Single-URL sitemap
 .nojekyll             Tells GitHub Pages to serve files as-is
@@ -114,6 +115,14 @@ their source up in its manifest.
 
 Slide copy is the `SLIDES` array in the script. Pass a format name to build
 just one, e.g. `node tools/make-carousels.js status`.
+
+## Facebook kit
+
+```bash
+NODE_PATH=../../MINE/elevven-web/tools/node_modules node tools/make-facebook.js
+```
+
+Writes the page picture, cover photo and four feed posts to `promo/facebook/`. Page text, captions and boost settings are in `promo/facebook/FACEBOOK-COPY.md`, which is hand-written and gitignored with the rest of `promo/`.
 
 ## Local preview
 
