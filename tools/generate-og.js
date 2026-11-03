@@ -6,7 +6,7 @@
  * generator folder already has it installed, so run this with NODE_PATH
  * pointed at it.
  *
- *   NODE_PATH=<elevven-web>/tools/node_modules node tools/generate-og.js
+ *   NODE_PATH=<elevven-web>/scripts/node_modules node tools/generate-og.js
  *
  * Re-run it after changing the business name, tagline or phone number.
  */

@@ -10,7 +10,7 @@
  *
  * No prices or offers appear anywhere: the business quotes per order.
  *
- *   NODE_PATH=<elevven-web>/tools/node_modules node tools/make-promos.js
+ *   NODE_PATH=<elevven-web>/scripts/node_modules node tools/make-promos.js
  */
 const sharp = require('sharp');
 const fs = require('fs');

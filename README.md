@@ -72,7 +72,7 @@ Both are marked with an HTML comment where they belong:
 already installed in the studio's generator folder:
 
 ```bash
-NODE_PATH=../../MINE/elevven-web/tools/node_modules node tools/generate-og.js
+NODE_PATH=../../MINE/elevven-web/scripts/node_modules node tools/generate-og.js
 ```
 
 Re-run it if the business name, tagline or phone number changes.
@@ -82,7 +82,7 @@ Re-run it if the business name, tagline or phone number changes.
 Drop the originals straight off the phone into `photos-src/`, then:
 
 ```bash
-NODE_PATH=../../MINE/elevven-web/tools/node_modules node tools/process-photos.js
+NODE_PATH=../../MINE/elevven-web/scripts/node_modules node tools/process-photos.js
 ```
 
 Each photo is auto-rotated, cropped 4:3 on its most detailed region, colour
@@ -100,7 +100,7 @@ The script prints the `<figure>` markup for the carousel when it finishes.
 ## Promotional carousels
 
 ```bash
-NODE_PATH=../../MINE/elevven-web/tools/node_modules node tools/make-carousels.js
+NODE_PATH=../../MINE/elevven-web/scripts/node_modules node tools/make-carousels.js
 ```
 
 Writes a six-slide carousel to `promo/` in three sizes: `feed` (1080x1350,
@@ -119,10 +119,46 @@ just one, e.g. `node tools/make-carousels.js status`.
 ## Facebook kit
 
 ```bash
-NODE_PATH=../../MINE/elevven-web/tools/node_modules node tools/make-facebook.js
+NODE_PATH=../../MINE/elevven-web/scripts/node_modules node tools/make-facebook.js
 ```
 
 Writes the page picture, cover photo and four feed posts to `promo/facebook/`. Page text, captions and boost settings are in `promo/facebook/FACEBOOK-COPY.md`, which is hand-written and gitignored with the rest of `promo/`.
+
+## Topic carousels
+
+```bash
+NODE_PATH=../../MINE/elevven-web/scripts/node_modules node tools/make-topics.js
+```
+
+Thirty 10-slide carousels at 1080x1350 in `promo/carousels/`, one folder each,
+plus `CAPTIONS.md` with a caption and hashtags per carousel. Carousels 01 to 06
+sell the business (packages, cakes, small chops, decor, why us, how to order);
+the rest are shareable topics such as cake care, party planning and quizzes,
+each ending on the WhatsApp slide.
+
+All the words are in `tools/topics.js`; the layout is in `tools/make-topics.js`.
+Each topic needs exactly eight content slides. Text is sized to fit, and the
+script refuses to write any carousel whose copy still overflows, naming the
+slide to shorten. Pass slugs to rebuild only those, e.g.
+`node tools/make-topics.js our-cakes`. A photo that is missing or marked
+`skip` in the photo manifest falls back to a plain brand slide.
+
+## Printable cut-out cards
+
+```bash
+NODE_PATH=../../MINE/elevven-web/scripts/node_modules node tools/make-flyer.js
+```
+
+Writes `promo/print/the-faies-house-cutouts-a4.pdf`: one A4 page of 18
+cards (three per row, six per column, about 63 x 45mm each, near business-card
+size). Each has an ad line, a QR code to the website and the WhatsApp number;
+the nine ad lines each appear twice. Print at 100% / "Actual size",
+not "Fit to page", or the cards shrink and the cut lines move.
+
+Chrome or Edge lays the page out from HTML and prints it, so text and QR
+codes stay vector. The script then decodes every QR code from a 300 dpi
+render and fails if any does not read back as the site address. Ad lines are
+the `CARDS` array at the top of the script.
 
 ## Local preview
 

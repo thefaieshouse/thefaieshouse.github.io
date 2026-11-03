@@ -14,7 +14,7 @@
  * Needs `sharp`. There is no package.json here on purpose; run it with
  * NODE_PATH pointed at the studio's generator folder:
  *
- *   NODE_PATH=<elevven-web>/tools/node_modules node tools/process-photos.js
+ *   NODE_PATH=<elevven-web>/scripts/node_modules node tools/process-photos.js
  *
  * Add --contact to also write a labelled contact sheet for reviewing crops.
  */
@@ -61,31 +61,54 @@ const MANIFEST = {
 		alt: 'Six cupcakes in a white box, piped with yellow and pink buttercream roses',
 	},
 	'meat-pies.jpg': {
-		order: 2, treatment: 'lift', warmth: 0.98, slug: 'meat-pies',
+		order: 3, treatment: 'lift', warmth: 0.98, slug: 'meat-pies',
 		caption: 'Meat pies',
 		alt: 'Golden baked meat pies with crimped edges on a baking tray',
 	},
 	'red-velvet-cake.jpg': {
-		order: 3, treatment: 'lift', slug: 'red-velvet-cake',
+		order: 5, treatment: 'lift', slug: 'red-velvet-cake',
 		caption: 'Red velvet cake',
 		alt: 'Round cake topped with red velvet crumbs and sprinkles, ringed with dark buttercream roses',
 	},
 	'graduation-cake.jpg': {
 		// Soft at 100%, but shown at about a third of its width in the
 		// gallery, where it holds up. The second pink cake was softer still.
-		order: 4, treatment: 'lift', warmth: 0.97, slug: 'graduation-cake',
+		order: 7, treatment: 'lift', warmth: 0.97, slug: 'graduation-cake',
 		caption: 'Graduation cake',
 		alt: 'White cake with pink piped borders, satin ribbon bows and pink lettering',
 	},
 	'chin-chin-packs.jpg': {
-		order: 5, treatment: 'light', slug: 'chin-chin-packs',
+		order: 10, treatment: 'light', slug: 'chin-chin-packs',
 		caption: 'Chin-chin, packed',
 		alt: 'Chin-chin in clear and gold resealable pouches',
 	},
 	'chocolate-cake.jpg': {
-		order: 6, treatment: 'light', slug: 'chocolate-cake',
+		order: 9, treatment: 'light', slug: 'chocolate-cake',
 		caption: 'Chocolate cake',
 		alt: 'Chocolate buttercream cake with rainbow sprinkles on a gold cake board',
+	},
+	// The four below arrived together on 3 Nov as 720 to 736px webp files,
+	// the width Pinterest serves pins at. Confirm they are the client's own
+	// work before publishing; set skip: true on any that are not.
+	'butterfly-birthday-cake.webp': {
+		order: 2, treatment: 'light', slug: 'butterfly-birthday-cake',
+		caption: 'Birthday cake',
+		alt: 'Pale yellow buttercream cake with a blue Happy Birthday topper and a pink butterfly',
+	},
+	'cupcakes-sprinkles.webp': {
+		order: 4, treatment: 'light', slug: 'cupcakes-sprinkles',
+		caption: 'Sprinkle cupcakes',
+		alt: 'Box of chocolate cupcakes swirled with lilac and pink frosting and rainbow sprinkles',
+	},
+	'chin-chin-bowl.webp': {
+		order: 6, treatment: 'light', slug: 'chin-chin-bowl',
+		caption: 'Chin-chin',
+		alt: 'A bowl filled with golden chin-chin',
+	},
+	'coated-peanuts.webp': {
+		order: 8, treatment: 'light', slug: 'coated-peanuts',
+		caption: 'Coated peanuts',
+		alt: 'Crunchy coated peanuts spread across a white surface',
 	},
 };
 
@@ -127,7 +150,17 @@ async function processPhoto(file) {
 	const src = path.join(SRC, file);
 	const written = [];
 
-	for (const w of WIDTHS) {
+	// Never upscale. Some sources are only ~736px wide, so the widest 4:3 crop
+	// they can give is smaller than 1200. Each size is capped at that, and the
+	// file keeps its nominal name (-1200, -600) so other scripts can find it;
+	// markup() reads the real widths back for srcset.
+	const meta = await sharp(src).rotate().metadata();
+	const fullW = meta.autoOrient ? meta.autoOrient.width : meta.width;
+	const fullH = meta.autoOrient ? meta.autoOrient.height : meta.height;
+	const maxW = Math.floor(Math.min(fullW, fullH * RATIO));
+
+	for (const nominal of WIDTHS) {
+		const w = Math.min(nominal, maxW);
 		const h = Math.round(w / RATIO);
 		let img = sharp(src)
 			// Apply the EXIF orientation flag, then let sharp drop the rest of
@@ -140,9 +173,9 @@ async function processPhoto(file) {
 
 		img = applyTreatment(img, cfg);
 
-		const out = path.join(OUT, `${slug}-${w}.webp`);
+		const out = path.join(OUT, `${slug}-${nominal}.webp`);
 		const info = await img.sharpen({ sigma: 1.0 }).webp({ quality: QUALITY, effort: 5 }).toFile(out);
-		written.push({ path: out, w: info.width, h: info.height, kb: Math.round(info.size / 1024) });
+		written.push({ nominal, path: out, w: info.width, h: info.height, kb: Math.round(info.size / 1024) });
 	}
 
 	return { file, slug, cfg, written };
@@ -154,10 +187,15 @@ function markup(results) {
 		.map(r => {
 			const big = `/assets/gallery/${r.slug}-1200.webp`;
 			const small = `/assets/gallery/${r.slug}-600.webp`;
+			const bigW = r.written.find(x => x.nominal === 1200).w;
+			const smallW = r.written.find(x => x.nominal === 600).w;
+			// srcset must state the real widths, or the browser picks the
+			// capped file believing it is 1200px wide.
+			const srcset = bigW === smallW ? `${big} ${bigW}w` : `${small} ${smallW}w, ${big} ${bigW}w`;
 			return [
 				'\t\t\t\t\t\t<figure class="slide">',
 				`\t\t\t\t\t\t\t<img src="${big}"`,
-				`\t\t\t\t\t\t\t\tsrcset="${small} 600w, ${big} 1200w"`,
+				`\t\t\t\t\t\t\t\tsrcset="${srcset}"`,
 				'\t\t\t\t\t\t\t\tsizes="(max-width: 720px) 84vw, (max-width: 900px) 45vw, 32vw"',
 				`\t\t\t\t\t\t\t\twidth="1200" height="900" loading="lazy" decoding="async"`,
 				`\t\t\t\t\t\t\t\talt="${r.cfg.alt}" />`,

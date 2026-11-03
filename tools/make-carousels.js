@@ -18,7 +18,7 @@
  * and Segoe UI for Plus Jakarta Sans, the same substitution generate-og.js
  * makes.
  *
- *   NODE_PATH=<elevven-web>/tools/node_modules node tools/make-carousels.js
+ *   NODE_PATH=<elevven-web>/scripts/node_modules node tools/make-carousels.js
  */
 const sharp = require('sharp');
 const fs = require('fs');

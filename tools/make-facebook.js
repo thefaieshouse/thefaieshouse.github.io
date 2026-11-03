@@ -8,7 +8,7 @@
  *
  * Same brand constants and fonts as make-carousels.js. Output is gitignored.
  *
- *   NODE_PATH=<elevven-web>/tools/node_modules node tools/make-facebook.js
+ *   NODE_PATH=<elevven-web>/scripts/node_modules node tools/make-facebook.js
  */
 const sharp = require('sharp');
 const fs = require('fs');
